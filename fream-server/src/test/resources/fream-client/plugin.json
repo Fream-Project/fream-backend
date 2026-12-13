@@ -1,0 +1,6 @@
+{
+  "level": "sandbox",
+  "title": {"en": "Demo", "de": "Demo"},
+  "pages": {"page": "page.html", "background": "background.html"},
+  "network": ["https://api.example.org"]
+}
