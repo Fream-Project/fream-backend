@@ -64,8 +64,8 @@ public class IgdbGameApiProvider extends AbstractGameApiProvider {
     @Override
     public List<SettingDefinition> getInitialSettings() {
         List<SettingDefinition> settings = new ArrayList<>(super.getInitialSettings());
-        settings.add(new SettingDefinition("IGDB Client ID", "igdb_client_id", SettingCategory.API, "<PUT_YOUR_IGDB_CLIENT_ID_HERE>"));
-        settings.add(SettingDefinition.secret("IGDB Secret", "igdb_secret", SettingCategory.API, "<PUT_YOUR_IGDB_SECRET_HERE>"));
+        settings.add(new SettingDefinition("IGDB Client ID", "igdb_client_id", SettingCategory.API, ""));
+        settings.add(SettingDefinition.secret("IGDB Secret", "igdb_secret", SettingCategory.API, ""));
         return settings;
     }
 
@@ -85,8 +85,8 @@ public class IgdbGameApiProvider extends AbstractGameApiProvider {
 
         // Check if IGDB API Settings are Present
         if (optionalClient_id.isPresent() && optionalClient_secret.isPresent()
-                && !optionalClient_id.get().getValue().equals("<PUT_YOUR_IGDB_CLIENT_ID_HERE>")
-                && !optionalClient_secret.get().getValue().equals("<PUT_YOUR_IGDB_SECRET_HERE>")) {
+                && optionalClient_id.get().getValue() != null && !optionalClient_id.get().getValue().isBlank()
+                && optionalClient_secret.get().getValue() != null && !optionalClient_secret.get().getValue().isBlank()) {
             String clientId = optionalClient_id.get().getValue().trim();
             String clientSecret = optionalClient_secret.get().getValue().trim();
             // Generate new IGDB API Token

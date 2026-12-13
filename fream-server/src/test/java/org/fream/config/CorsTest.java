@@ -54,6 +54,34 @@ class CorsTest {
     }
 
     /**
+     * Helper Method: Login request of the admin panel as a reverse proxy forwards it
+     * @param origin: String Origin header of the browser
+     * @param forwardedHost: String X-Forwarded-Host of the proxy
+     * @return HttpResponse answer
+     */
+    private HttpResponse<String> loginThroughProxy(String origin, String forwardedHost) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/auth/login"))
+                .POST(HttpRequest.BodyPublishers.ofString("{\"username\":\"nobody\",\"password\":\"wrong\"}"))
+                .header("Content-Type", "application/json")
+                .header("Origin", origin)
+                .header("X-Forwarded-Host", forwardedHost)
+                .header("X-Forwarded-Proto", "https")
+                .build();
+        return client.send(request, HttpResponse.BodyHandlers.ofString());
+    }
+
+    /**
+     * The admin panel behind a reverse proxy is its own origin, a foreign page stays refused
+     */
+    @Test
+    void theAdminPanelBehindAReverseProxyIsItsOwnOrigin() throws Exception {
+        assertEquals(401, loginThroughProxy("https://fream.example.org", "fream.example.org").statusCode(),
+                "passes CORS, only the login is wrong");
+        assertEquals(401, loginThroughProxy("https://fream.example.org:8443", "fream.example.org:8443").statusCode());
+        assertEquals(403, loginThroughProxy("https://example.com", "fream.example.org").statusCode());
+    }
+
+    /**
      * Foreign websites are refused
      */
     @Test

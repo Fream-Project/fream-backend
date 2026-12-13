@@ -46,7 +46,7 @@ public class GiphyGifApiProvider extends AbstractGifApiProvider {
     @Override
     public List<SettingDefinition> getInitialSettings() {
         List<SettingDefinition> settings = new ArrayList<>(super.getInitialSettings());
-        settings.add(SettingDefinition.secret("Giphy API Key", "giphy_api_key", SettingCategory.API, "<PUT_YOUR_GIPHY_API_KEY_HERE>"));
+        settings.add(SettingDefinition.secret("Giphy API Key", "giphy_api_key", SettingCategory.API, ""));
         return settings;
     }
 
@@ -64,8 +64,8 @@ public class GiphyGifApiProvider extends AbstractGifApiProvider {
 
         this.apiKey = settingsService.getSettingValueByKeyOr("giphy_api_key", "").trim();
 
-        if (apiKey.isEmpty() || apiKey.contains("<PUT_YOUR")) {
-            log.warn("[GIPHY API] API Key is missing or default.");
+        if (apiKey.isEmpty()) {
+            log.warn("[GIPHY API] API Key is missing.");
             this.apiKey = null;
         } else {
             log.info("[GIPHY API] Provider initialized successfully.");
