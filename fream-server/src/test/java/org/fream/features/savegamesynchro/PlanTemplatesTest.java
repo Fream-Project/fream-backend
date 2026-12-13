@@ -17,9 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Manual: the execution plan templates in FREAM_TEST_PLAN_DIR, e.g. the repo's .data folder pass the
- * checks the backend runs when a plan is saved, skipped without the variable
- * FREAM_TEST_PLAN_DIR=$PWD/../.data ./mvnw test -pl fream-server -am -Dtest=PlanTemplatesTest -Dsurefire.failIfNoSpecifiedTests=false, in backend/
+ * Manual: the execution plans in FREAM_TEST_PLAN_DIR, e.g. the example plans of fream-doc, pass the checks the
+ * backend runs when a plan is saved, skipped without the variable, in fream-backend:
+ * FREAM_TEST_PLAN_DIR=$PWD/../fream-doc/examples/execution-plans ./mvnw test -pl fream-server -Dtest=PlanTemplatesTest -Dsurefire.failIfNoSpecifiedTests=false
  */
 class PlanTemplatesTest {
 
